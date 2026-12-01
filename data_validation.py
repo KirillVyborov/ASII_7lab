@@ -7,7 +7,6 @@ from pandera import Column, Check
 
 DATA_PATH = Path(__file__).parent / "titanic.csv"
 
-# Декларативная схема валидации Pandera для датасета Titanic
 titanic_schema = pa.DataFrameSchema(
     {
         "PassengerId": Column(int, Check.ge(1), unique=True),
@@ -38,11 +37,7 @@ def validate_data(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def validate_with_great_expectations(df: pd.DataFrame) -> bool:
-    """Проверяет качественные правила (Expectations) с помощью Great Expectations.
-
-    Используется API Great Expectations 1.x (ge.from_pandas из старых версий
-    в 1.x удалён).
-    """
+    """Проверяет качественные правила (Expectations) с помощью Great Expectations."""
     context = gx.get_context(mode="ephemeral")
     data_source = context.data_sources.add_pandas("titanic_source")
     asset = data_source.add_dataframe_asset("titanic_asset")
